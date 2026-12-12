@@ -1,12 +1,10 @@
-use std::io::{Error, ErrorKind};
-
 use crate::player::{Player};
-use crate::location::Location;
+use crate::world_map::WorldMap;
+use crate::user_input::Directions;
 
 pub struct Game {
     logs: Vec<String>,
-    locations: Vec<Location>,
-    current_location: usize,
+    world_map: WorldMap,
     player: Player
 }
 
@@ -14,33 +12,25 @@ impl Game {
     pub fn new() -> Self {
         Self {
             logs: Vec::new(),
-            locations: Vec::new(),
+            world_map: WorldMap::new(),
             player: Player::new(),
-            current_location: 0
         }
     }
-    pub fn add_map(&mut self, loc_name: String, path_to_map: String) -> std::io::Result<()> {
-        let temp_location: Option<Location> = Location::new(loc_name, &path_to_map);
-        match temp_location {
-            Some(loc) => { self.locations.push(loc); Ok(())}
-            None => {
-                Err(Error::new(ErrorKind::InvalidInput, format!("There is no such map as {path_to_map}!")))
-            }
-        }
-        
+
+    pub fn move_player(&mut self, direction_to: Directions) {
+        self.push_log(format!("You traverse further {direction_to:?}"));
+        self.world_map.change_location(direction_to);
     }
-    pub fn select_location(&mut self, id: usize) -> std::io::Result<()> {
-        if id < self.locations.len() {
-            self.current_location = id;
-            Ok(())
-        }
-        else {
-            Err(Error::new(ErrorKind::InvalidInput, format!("Location ID {id} is out of bounds! (len: {})", self.locations.len())))
+
+    pub fn get_worldmap(&self) -> &WorldMap { &self.world_map }
+
+    pub fn load_maps(&mut self, map_list: Vec<String>) {
+        for map_name in map_list {
+            // TODO: Change to map_id and map_location for map modding
+            self.world_map.add_map(map_name.clone(),format!("src/location/data/{}", map_name))
+            .unwrap_or_else(|_| panic!("{} missing or malformed", map_name));
         }
     }
-    pub fn get_locations(&self) -> &Vec<Location> { &self.locations }
-    pub fn get_current_location(&self) -> &Location { &self.locations[self.current_location] }
-    pub fn get_map_constrains(&self) -> (u16, u16) { self.get_current_location().map_borders() }
     pub fn get_player(&self) -> &Player { &self.player }
     pub fn get_logs(&self) -> &Vec<String> { &self.logs }
     pub fn push_log(&mut self, log: String) { self.logs.push(log); }

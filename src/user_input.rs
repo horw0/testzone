@@ -1,5 +1,4 @@
 use ratatui::crossterm::event::{KeyCode, KeyEvent};
-use crate::game::Game;
 
 #[derive(Debug, Copy, Clone)]
 pub enum Directions {
@@ -68,31 +67,6 @@ impl InputResolver {
                 .find(|(k, _)| *k == c)
                 .map(|(_, input)| *input),
             _ => None,
-        }
-    }
-    pub fn handle_input(&self, game: &mut Game, key: KeyEvent) -> bool {
-        match self.resolve(key) {
-            Some(Input::Quit) => true,
-
-            Some(Input::Ability) => {
-                game.push_log("Nothing to do yet.".into());
-                // TODO actions
-                false
-            }
-
-            Some(Input::Move(dir)) => {
-                game.push_log(format!("Moving {dir:?}"));
-                // TODO movement
-                false
-            }
-            Some(Input::Inventory) => {
-                game.push_log(format!("Inventory contents: {:?}", game.get_player().inventory));
-                false
-            }
-            Some(Input::Look) => { game.push_log("Nothing to scan yet.".into()); false }
-            Some(Input::Talk) => { game.push_log("Noone to talk to yet.".into()); false }
-
-            None => false,
         }
     }
 }

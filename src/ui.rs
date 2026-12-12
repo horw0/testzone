@@ -9,7 +9,7 @@ use ratatui::{
 };
 
 pub fn draw(frame: &mut Frame, game: &Game, input_resolver: &InputResolver) {
-    let (map_h, map_w) = game.get_map_constrains();
+    let (map_h, map_w) = game.get_worldmap().get_map_constrains();
     let actions: Vec<(char, &'static str)> = input_resolver.actions().collect();
     let moves: Vec<(char, Directions)> = input_resolver.moves().collect();
     
@@ -39,7 +39,7 @@ pub fn draw(frame: &mut Frame, game: &Game, input_resolver: &InputResolver) {
 }
 
 fn draw_map(frame: &mut Frame, game: &Game, area: Rect) {
-    let text: String = game.get_current_location().get_map_render();
+    let text: String = game.get_worldmap().render_current_map();
     frame.render_widget(
         Paragraph::new(text)
             .block(Block::default().borders(Borders::ALL).title("Map")),
