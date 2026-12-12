@@ -1,7 +1,8 @@
 use std::io::{Error, ErrorKind};
-
-use crate::location::Location;
 use crate::user_input::Directions;
+
+mod location;
+use location::Location;
 
 pub struct WorldMap {
     locations: Vec<Location>,

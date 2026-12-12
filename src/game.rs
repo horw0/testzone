@@ -1,6 +1,9 @@
-use crate::player::{Player};
-use crate::world_map::WorldMap;
 use crate::user_input::Directions;
+
+mod player;
+use player::Player;
+mod world_map;
+use world_map::WorldMap;
 
 pub struct Game {
     logs: Vec<String>,
@@ -27,7 +30,7 @@ impl Game {
     pub fn load_maps(&mut self, map_list: Vec<String>) {
         for map_name in map_list {
             // TODO: Change to map_id and map_location for map modding
-            self.world_map.add_map(map_name.clone(),format!("src/location/data/{}", map_name))
+            self.world_map.add_map(map_name.clone(),map_name.clone())
             .unwrap_or_else(|_| panic!("{} missing or malformed", map_name));
         }
     }

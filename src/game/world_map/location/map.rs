@@ -14,7 +14,7 @@ impl MapWrapper {
 
     pub fn load_map(&mut self, filepath: &str) -> std::io::Result<()> {
         // TODO: Add returning map id from file
-        let buf = fs::read_to_string(filepath)
+        let buf = fs::read_to_string(format!("src/maps/{filepath}"))
         .unwrap_or_else(|_| panic!("Could not find {}", filepath));
         
         let mut lines = buf.lines();

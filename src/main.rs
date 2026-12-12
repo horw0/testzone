@@ -2,10 +2,7 @@ use ratatui::crossterm::event::{self};
 
 mod user_input;
 mod ui;
-mod world_map;
 mod game;
-mod player;
-mod location;
 
 use game::{Game};
 use user_input::{InputResolver, Input};
