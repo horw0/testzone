@@ -19,13 +19,17 @@ fn load_maps(map_list: Vec<String>, game: &mut Game) {
 
 fn main() -> std::io::Result<()> {
     let mut game: Game = Game::new();
-    load_maps(vec!["level01.map".to_string(), "level02.map".to_string()], &mut game);
     let input_resolver: InputResolver = InputResolver::new();
+    
+    load_maps(vec![
+        "level01.map".to_string(),
+        "level02.map".to_string()
+        ], &mut game);
 
     ratatui::run(|terminal| {
         loop {
             terminal.draw(|frame| ui::draw(frame, &game, 
-                &input_resolver.actions, &input_resolver.moves))?;
+                &input_resolver))?;
 
             if event::poll(std::time::Duration::from_millis(150))?
                 && let event::Event::Key(key) = event::read()? {

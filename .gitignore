@@ -1,3 +1,4 @@
 target/
 testzone
+Cargo.lock
 *.code-workspace

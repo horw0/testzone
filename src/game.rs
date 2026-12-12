@@ -3,30 +3,6 @@ use std::io::{Error, ErrorKind};
 use crate::player::{Player};
 use crate::location::Location;
 
-#[derive(Debug, Copy, Clone)]
-pub enum Directions {
-    WEST, SOUTH, NORTH, EAST
-}
-
-pub struct Move {
-    pub key: char,
-    pub direction: Directions
-}
-
-pub struct Action {
-    pub key: char,
-    pub label: &'static str,
-}
-
-// #[derive(PartialEq)]
-// pub enum State {
-//     WANDERING, COMBAT
-// }
-
-// pub struct Location {
-//     pub name: String,
-//     pub id: usize
-// }
 pub struct Game {
     logs: Vec<String>,
     locations: Vec<Location>,
